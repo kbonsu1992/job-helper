@@ -1,0 +1,8 @@
+[
+  {
+    "url": "https://www.indeed.com/viewjob?jk=REPLACE_WITH_REAL_JK",
+    "company": "Example Corp",
+    "title_hint": ["Senior DevOps Engineer", "GCP"],
+    "description_text": "Paste full job description here or leave empty and fill in jobs_queue.yaml later."
+  }
+]

@@ -1,0 +1,36 @@
+# Copy to data/profile.yaml — used for application forms and resume context.
+full_name: Your Name
+email: you@email.com
+phone: "+1-555-555-0100"
+city_state: City, ST
+linkedin: https://www.linkedin.com/in/yourprofile
+github: https://github.com/youruser
+work_authorization: "Authorized to work in the US"
+years_experience: 8
+
+# Filled into application forms when pay / rate / salary is requested (see apply_playwright).
+# Not sent to the resume LLM unless resume_include_compensation is true.
+compensation:
+  contract_hourly_range: "$65-95/hr"
+  salary_yearly_range: "$100,000-$140,000/year"
+  # Optional: single string for generic "compensation expectations" fields. If empty, built from the two lines above.
+  combined_free_text: ""
+
+# Set true only if you want the resume generator to see compensation (usually leave false).
+resume_include_compensation: false
+
+# Short baseline the model must not contradict; it may rephrase for the JD.
+current_title: Software Engineer
+summary_baseline: |
+  Experienced software engineer focused on reliable systems and clear delivery.
+
+# Raw experience the LLM can reshape into bullets (keep facts truthful).
+experience_source: |
+  - Led migration of monolith services to containerized deploys on Kubernetes.
+  - Built CI/CD pipelines (GitHub Actions) with automated testing and rollbacks.
+
+education: |
+  B.S. Computer Science, Example University
+
+skills_inventory: |
+  Python, TypeScript, React, PostgreSQL, AWS, Docker, Kubernetes, Git

@@ -1,0 +1,49 @@
+# Copy to config/config.yaml and adjust paths.
+
+openai:
+  api_key_env: OPENAI_API_KEY
+  # Optional: path to a local text file (outside git). First non-comment line, or OPENAI_API_KEY=...
+  # api_key_file: "C:/Users/you/Documents/open-api.txt"
+  model: gpt-4o-mini
+
+timezone: America/New_York
+
+paths:
+  # Your master resume: a .docx with docxtpl placeholders (see README). Point anywhere on disk if you prefer.
+  master_template: data/master_resume_template.docx
+  output_dir: data/tailored
+  profile: data/profile.yaml
+
+jobs:
+  max_per_run: 3
+  queue_file: data/jobs_queue.yaml
+  applied_log: data/applied_log.jsonl
+  # URL + normalized company/title fingerprints; avoids re-applying duplicates.
+  dedupe_file: data/applied_fingerprints.json
+  # Omit or leave title_or_description_contains empty to disable filtering.
+  role_filters:
+    title_or_description_contains:
+      - cloud engineer
+      - devops engineer
+      - cloud architect
+      - gcp cloud
+      - google cloud
+
+playwright:
+  headless: true
+  # Start with true until selectors and uploads work; then false for live submit.
+  dry_run: true
+  # Per-site sessions (paths relative to repo root). Run scripts/save_browser_state.py per platform.
+  storage_states:
+    indeed: data/browser_state_indeed.json
+    dice: data/browser_state_dice.json
+    linkedin: data/browser_state_linkedin.json
+    # optional fallback if a platform-specific file is missing:
+    default: data/browser_state.json
+  # Single-file fallback if you omit storage_states for a platform:
+  storage_state: data/browser_state.json
+  slow_mo_ms: 0
+
+resume:
+  # Single-column, Calibri/Arial, no text boxes — keep in the Word template.
+  max_pages_hint: 2

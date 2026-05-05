@@ -1,0 +1,2 @@
+# Dev / CI tooling (install on top of requirements.txt).
+ruff>=0.8.0

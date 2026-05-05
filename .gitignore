@@ -1,0 +1,15 @@
+.env
+.scanner.log
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+data/profile.yaml
+data/browser_state.json
+data/browser_state_indeed.json
+data/browser_state_dice.json
+data/browser_state_linkedin.json
+data/applied_fingerprints.json
+data/tailored/
+data/applied_log.jsonl
+config/config.yaml
